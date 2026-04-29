@@ -16,24 +16,24 @@
 
 <form method="post">
     <?php
-    // Gera 12 campos de entrada
+    // Gera 10 campos de entrada
     for ($i = 0; $i < 10; $i++) {
         echo '<input type="number" step="any" name="numeros[]">';
     }
     ?>
     <br><br>
 
-    <button type="submit" name="operacao" value="soma">Somar</button>
-    <button type="submit" name="operacao" value="subtracao">Subtrair</button>
-    <button type="submit" name="operacao" value="multiplicacao">Multiplicar</button>
-    <button type="submit" name="operacao" value="divisao">Dividir</button>
-    <button type="submit" name="operacao" value="potencia">Potencia</button>
-    <button type="submit" name="operacao" value="radiciacao">Radiciação</button>
-    <button type="submit" name="operacao" value="logaritimo">Logaritimação</button>
-    <button type="submit" name="operacao" value="fatorial">Fatorial</button>
-    <button type="submit" name="operacao" value="cosseno">Cosseno</button>
-    <button type="submit" name="operacao" value="seno">Seno</button>
-    <button type="submit" name="operacao" value="tangente">Tangente</button>
+    <button type="submit" name="operacao" value="soma">+</button>
+    <button type="submit" name="operacao" value="subtracao">-</button>
+    <button type="submit" name="operacao" value="multiplicacao">x</button>
+    <button type="submit" name="operacao" value="divisao">÷</button>
+    <button type="submit" name="operacao" value="potencia">^</button>
+    <button type="submit" name="operacao" value="radiciacao">√</button>
+    <button type="submit" name="operacao" value="logaritimo">log</button>
+    <button type="submit" name="operacao" value="fatorial">!</button>
+    <button type="submit" name="operacao" value="cosseno">cos</button>
+    <button type="submit" name="operacao" value="seno">sin</button>
+    <button type="submit" name="operacao" value="tangente">Tan</button>
     <button type="submit" name="operacao" value="media">Média</button>
     
 </form>
@@ -63,12 +63,55 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 break;
             case "divisao":
                 if ($num == 0) {
-                    echo "<p>Erro: divisão por zero!</p>";
+                    echo "<div class = 'erro'>Erro: divisão por zero!</div>";
                     exit;
                 }
                 $resultado /= $num;
                 break;
-            case "potencia": 
+            case "potencia":
+                $resultado = $num ** $num; 
+                break;
+            case "radiciacao":
+                if ($resultado < 0) {
+                echo "<div class='erro'>Número negativo!</div>";
+                    exit;
+                }
+                $resultado = sqrt($resultado);
+                break;
+            case "logaritimo":
+                if($num <= 0 ) {
+                    echo " <div class = 'erro'>Número invalido!</div>";
+                    exit;
+                }
+                $resultado = log10($num);
+                break;
+            case "fatorial":
+                if ($num < 0) {
+                    echo "<p>Fatorial não existe para negativos.</p>";
+                    exit;
+                }
+
+                if ($num != floor($num)) {
+                    echo "<p>Fatorial só funciona com números inteiros.</p>";
+                    exit;
+                }
+
+                $resultado = 1;
+
+                for ($i = 1; $i <= $num; $i++) {
+                    $resultado *= $i;
+                }
+                break;   
+            case "cosseno":
+                $resultado = cos(deg2rad($num));
+                break;
+            case "seno":
+                $resultado = sin(deg2rad($num));    
+                break;
+            case "tangente":
+                $resultado = tan(deg2rad($num));
+            case "media":
+                $resultado =         
         }
     }
 
