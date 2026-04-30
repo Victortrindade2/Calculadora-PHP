@@ -4,37 +4,28 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="calculadora.css">
     <title>Calculadora PHP</title>
-    <style>
-        body { font-family: Arial; margin: 20px; }
-        input[type="number"] { width: 80px; margin: 3px; }
-        .resultado { margin-top: 20px; font-weight: bold; }
-    </style>
 </head>
 <body>
-
+    <div class = "base">
 <h1> Calculadora </h1>
 
-<form method="post">
-    <?php
-    // Gera 10 campos de entrada
-    for ($i = 0; $i < 10; $i++) {
-        echo '<input type="number" step="any" name="numeros[]">';
-    }
-    ?>
-    <br><br>
+    <input class = "display" type="number" name="display" id="numero">
+    <input class = "display" type="number" name="display" id="numero">
 
-    <button type="submit" name="operacao" value="soma">+</button>
-    <button type="submit" name="operacao" value="subtracao">-</button>
-    <button type="submit" name="operacao" value="multiplicacao">x</button>
-    <button type="submit" name="operacao" value="divisao">÷</button>
-    <button type="submit" name="operacao" value="potencia">^</button>
-    <button type="submit" name="operacao" value="radiciacao">√</button>
-    <button type="submit" name="operacao" value="logaritimo">log</button>
-    <button type="submit" name="operacao" value="fatorial">!</button>
-    <button type="submit" name="operacao" value="cosseno">cos</button>
-    <button type="submit" name="operacao" value="seno">sin</button>
-    <button type="submit" name="operacao" value="tangente">Tan</button>
-    <button type="submit" name="operacao" value="media">Média</button>
+<form method="post">
+
+    <button  type="submit" name="operacao" value="soma">+</button>
+    <button  type="submit" name="operacao" value="subtracao">-</button>
+    <button  type="submit" name="operacao" value="multiplicacao">x</button>
+    <button  type="submit" name="operacao" value="divisao">÷</button>
+    <button  type="submit" name="operacao" value="potencia">^</button>
+    <button  type="submit" name="operacao" value="radiciacao">√</button>
+    <button  type="submit" name="operacao" value="logaritimo">log</button>
+    <button  type="submit" name="operacao" value="fatorial">!</button>
+    <button  type="submit" name="operacao" value="cosseno">cos</button>
+    <button  type="submit" name="operacao" value="seno">sin</button>
+    <button  type="submit" name="operacao" value="tangente">Tan</button>
+    <button  type="submit" name="operacao" value="media">Média</button>
     
 </form>
 
@@ -48,7 +39,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     $operacao = $_POST["operacao"];
-    $resultado = array_shift($numeros);
 
     foreach ($numeros as $num) {
         switch ($operacao) {
@@ -111,7 +101,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             case "tangente":
                 $resultado = tan(deg2rad($num));
             case "media":
-                $resultado =         
+                $resultado = ($num+ $num) / 2;
+                break;      
         }
     }
 
@@ -121,6 +112,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     echo "</div>";
 }
 ?>
-
+</div>
 </body>
 </html>

@@ -1,3 +1,31 @@
- body { font-family: Arial; margin: 20px; }
-    input[type="number"] { width: 80px; margin: 3px; }
-    .resultado { margin-top: 20px; font-weight: bold; }
+body { 
+   font-family: Arial; margin: 20px; 
+}
+
+input[type="number"] {
+    width: 80px; margin: 3px;
+}
+
+.resultado { 
+   margin-top: 20px; font-weight: bold;
+   display: flex;
+   justify-self: center;
+ }
+ .base{
+   border-radius: 100%;
+ }
+ h1{
+   display: flex;
+   justify-self: center;
+ }
+ form{
+   display: flex;
+   justify-self: center;
+   flex-direction: column;
+   border-radius: 50px;
+ }
+.display{
+   display: flex;
+   justify-content: center;
+   align-items: center;
+}
